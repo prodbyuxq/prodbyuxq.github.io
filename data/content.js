@@ -5,7 +5,7 @@
    Opcional: pon tu fondo en assets/wallpaper.jpg                      */
 window.CONTENT = {
   beats: [
-    { title: "Beat 01", file: "assets/audio/beats/beat01.mp3", info: "140 BPM · Am" },
+    { title: "homelander", file: "assets/audio/beats/homelander @prodbyuxq.mp3", info: "140 BPM · Am" },
     { title: "Beat 02", file: "assets/audio/beats/beat02.mp3", info: "135 BPM · Fm" }
   ],
   loops: [
