@@ -44,6 +44,8 @@
     vol3: '<path fill="currentColor" d="M3 9.6v4.8h3.2l4.4 3.7a.6.6 0 0 0 1-.46V6.36a.6.6 0 0 0-1-.46L6.2 9.6z"/><path d="M14.6 9.2a4.2 4.2 0 0 1 0 5.6M17.2 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     search: '<circle cx="10.4" cy="10.4" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5.2 5.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
     check: '<path d="m5 12.8 4.4 4.4L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    viewIcons: '<g fill="currentColor"><rect x="4" y="4" width="6.6" height="6.6" rx="1.5"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.5"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.5"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.5"/></g>',
+    viewList: '<g fill="currentColor"><circle cx="5" cy="6.6" r="1.4"/><rect x="8.4" y="5.5" width="11.6" height="2.2" rx="1.1"/><circle cx="5" cy="12" r="1.4"/><rect x="8.4" y="10.9" width="11.6" height="2.2" rx="1.1"/><circle cx="5" cy="17.4" r="1.4"/><rect x="8.4" y="16.3" width="11.6" height="2.2" rx="1.1"/></g>',
     note: '<g fill="currentColor" stroke="currentColor">' + GLYPH.note + "</g>",
     loop: '<g fill="currentColor" stroke="currentColor">' + GLYPH.loop + "</g>",
     drum: '<g fill="currentColor" stroke="currentColor">' + GLYPH.drum + "</g>",
@@ -55,14 +57,13 @@
   /* Shared gradient defs, mounted once (referenced by every icon) */
   const DEFS = `
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-    <linearGradient id="fBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34a0f7"/><stop offset="1" stop-color="#1573e3"/></linearGradient>
-    <linearGradient id="fFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdcff"/><stop offset=".35" stop-color="#58c0ff"/><stop offset="1" stop-color="#2b97f4"/></linearGradient>
-    <linearGradient id="fShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0a3d99" stop-opacity=".22"/></linearGradient>
+    <linearGradient id="fBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66b9f1"/><stop offset="1" stop-color="#4ba6e8"/></linearGradient>
+    <linearGradient id="fFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6defb"/><stop offset=".3" stop-color="#84cdf7"/><stop offset="1" stop-color="#58b3ee"/></linearGradient>
+    <linearGradient id="fShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0a5aa8" stop-opacity=".16"/></linearGradient>
     <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
-    <linearGradient id="fndL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fdcff"/><stop offset="1" stop-color="#2aa4f6"/></linearGradient>
-    <linearGradient id="fndR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f86f7"/><stop offset="1" stop-color="#1550d6"/></linearGradient>
-    <clipPath id="fndRC"><path d="M57 0H100V100H64V70C64 63 59 62 57 54Z"/></clipPath>
+    <linearGradient id="fndBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31bdff"/><stop offset=".5" stop-color="#2a98ff"/><stop offset="1" stop-color="#3d62ee"/></linearGradient>
+    <linearGradient id="fndFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e9f2ff"/><stop offset="1" stop-color="#b9d3fb"/></linearGradient>
     <linearGradient id="ytBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e9ee"/></linearGradient>
     <radialGradient id="igBg" cx=".3" cy="1.05" r="1.25"><stop offset="0" stop-color="#ffdd55"/><stop offset=".1" stop-color="#ffdd55"/><stop offset=".5" stop-color="#ff543e"/><stop offset=".62" stop-color="#c837ab"/><stop offset="1" stop-color="#4c68d7"/></radialGradient>
     <linearGradient id="ttBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a42"/><stop offset="1" stop-color="#0c0c10"/></linearGradient>
@@ -80,14 +81,14 @@
   const folder = (glyph, plain, dock) => {
     const g = GLYPH[glyph];
     const emblem = g && !plain
-      ? `<g transform="translate(46 47) scale(1.5)"><g transform="translate(0 -.7)" fill="#0b4fae" stroke="#0b4fae" opacity=".38">${g}</g><g fill="#f4faff" stroke="#f4faff" opacity=".95">${g}</g></g>`
+      ? `<g transform="translate(47 46) scale(1.45)"><g transform="translate(0 .9)" fill="#fff" stroke="#fff" opacity=".42">${g}</g><g fill="#2d86c8" stroke="#2d86c8" opacity=".62">${g}</g></g>`
       : "";
     return `<svg class="ic-folder" viewBox="${dock ? "4 6 120 98" : "0 0 128 106"}" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
       <path d="${FOLDER_BACK}" fill="url(#fBack)"/>
-      <path d="M14 8H46C50 8 53 9.5 55.5 12L61 18H114" fill="none" stroke="#7cc8ff" stroke-opacity=".55" stroke-width="1"/>
+      <path d="M14 8H46C50 8 53 9.5 55.5 12L61 18H114" fill="none" stroke="#a9e0ff" stroke-opacity=".6" stroke-width="1"/>
       <path d="${FOLDER_FRONT}" fill="url(#fFront)"/>
       <path d="${FOLDER_FRONT}" fill="url(#fShade)"/>
-      <path d="M14.5 26.6H113.5" stroke="#d9f3ff" stroke-opacity=".85" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M14.5 26.6H113.5" stroke="#e6f7ff" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/>
       ${emblem}
     </svg>`;
   };
@@ -101,13 +102,12 @@
     </svg>`;
 
   const finder = () => app(`
-    <path d="${SQ}" fill="url(#fndR)" clip-path="url(#fndRC)"/>
-    <rect x="29" y="29" width="7" height="18" rx="3.5" fill="#0d2f73"/>
-    <rect x="69" y="29" width="7" height="18" rx="3.5" fill="#0d2f73"/>
-    <path d="M57 26V50C57 56 55 58 51 59" fill="none" stroke="#0d2f73" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M23 64C34 80 66 83 79 64" fill="none" stroke="#0d2f73" stroke-width="4" stroke-linecap="round"/>`, "url(#fndL)");
+    <path d="M56 8C52 8 49 11 49 16L46 36C44.4 44 40.4 50 38.6 54C37.6 57 39 59.2 42 59.2L49 61V79C49 87 54 91 61 91H80C88 91 93 85 93 76V22C93 13 88 8 80 8Z" fill="url(#fndFace)"/>
+    <rect x="23.6" y="28" width="3.6" height="11" rx="1.8" fill="#1d2744"/>
+    <rect x="69" y="28" width="3.6" height="11" rx="1.8" fill="#1d2744"/>
+    <path d="M19 65.5Q48 91 77 65.5" fill="none" stroke="#1d2744" stroke-width="2.6" stroke-linecap="round"/>`, "url(#fndBg)");
 
-  const youtube = () => app(`
+const youtube = () => app(`
     <rect x="15" y="29" width="70" height="42" rx="13" fill="#ff0033"/>
     <path d="M44 39.5v21l18.5-10.5z" fill="#fff"/>`, "url(#ytBg)");
 
@@ -144,5 +144,12 @@
     `<svg class="ic-file" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="${squircle(0)}" fill="url(#amBg)"/>
       <g transform="translate(21.5 20) scale(2.5)" fill="#fff" stroke="#fff">${GLYPH.note}</g></svg>`;
 
-  window.ICONS = { mountDefs, sym, folder, finder, youtube, instagram, traktrain, mail, apple, spotify, appleMusic, file, GLYPH };
+  const audioDoc = ext => `<svg class="ic-doc" viewBox="0 0 100 120" aria-hidden="true" focusable="false">
+      <path d="M18 6H62L88 32V106C88 111 84 114 79 114H21C16 114 12 111 12 106V14C12 9 14 6 18 6Z" fill="#fff"/>
+      <path d="M18 6H62L88 32V106C88 111 84 114 79 114H21C16 114 12 111 12 106V14C12 9 14 6 18 6Z" fill="none" stroke="#c9c9cf" stroke-width="1.4"/>
+      <path d="M62 6V26C62 29 64 32 68 32H88Z" fill="#e4e4e9" stroke="#c9c9cf" stroke-width="1.2" stroke-linejoin="round"/>
+      <g transform="translate(26 40) scale(2.1)" fill="url(#amBg)" stroke="#f6334f">${GLYPH.note}</g>
+      <text x="50" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#9a9aa2" font-family="inherit">${String(ext || "").toUpperCase()}</text></svg>`;
+
+  window.ICONS = { audioDoc, mountDefs, sym, folder, finder, youtube, instagram, traktrain, mail, apple, spotify, appleMusic, file, GLYPH };
 })();

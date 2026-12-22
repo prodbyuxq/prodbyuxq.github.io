@@ -21,12 +21,12 @@ window.CONTENT = {
   },
 
   beats: [
-    { title: "homelander @prodbyuxq", file: "assets/audio/beats/homelander @prodbyuxq.mp3", info: "140 BPM" },
+    { title: "Beat 01", file: "assets/audio/beats/beat01.mp3", info: "140 BPM · Am" },
     { title: "Beat 02", file: "assets/audio/beats/beat02.mp3", info: "135 BPM · Fm" }
   ],
   loops: [
-    { title: "Loop 01", file: "assets/audio/loops/loop01.mp3", info: "128 BPM" },
-    { title: "Loop 02", file: "assets/audio/loops/loop02.mp3", info: "140 BPM" }
+    { title: "Loop 01", file: "assets/audio/loops/loop01.mp3", info: "128 BPM · Cm" },
+    { title: "Loop 02", file: "assets/audio/loops/loop02.mp3", info: "140 BPM · Gm" }
   ],
   drumkits: [
     { title: "Drum Kit Vol. 1", desc: "Kicks, snares and hi-hats, ready to drag into your DAW.",

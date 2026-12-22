@@ -13,7 +13,7 @@ Pure HTML/CSS/JS, no build step, no dependencies.
 - **Loops**: same, in `assets/audio/loops/`.
 - **Drum kits**: put the cover in `assets/covers/` and add title, description, cover and link to `drumkits`.
 - **Links** (YouTube, Instagram, Traktrain, Email, Spotify, Apple Music): edit the `links` block.
-- **Wallpaper**: save your image as `assets/wallpaper.jpg` (optional, a built-in wallpaper is used otherwise).
+- **Wallpaper**: save your image as `assets/wallpaper.jpg` (optional, a built-in wallpaper is used otherwise). The menu bar text switches between light and dark automatically depending on the top of your wallpaper.
 - **Traktrain icon**: drop your logo at `assets/icons/traktrain.png` and add `icon: "assets/icons/traktrain.png"` to its entry in `links`. Without it, a built-in icon is used.
 
 ## Project structure
@@ -23,10 +23,11 @@ css/style.css       all styles + shared motion tokens
 js/icons.js         SVG icons (blue folder, Finder, apps, symbols)
 js/app.js           windows, Finder, Dock, desktop, menus, player
 data/content.js     your content and links
-assets/             audio, covers, fonts (Inter), wallpapers, icons
+assets/             audio, covers, fonts (Inter), wallpapers (default.webp), icons
 ```
 
 ## Notes
-- Finder is the only "app": Beats, Loops and Drum Kits open as Finder windows. Minimized windows return from the Finder icon (click it while Finder is frontmost, or right-click it for the window list).
+- The Dock has Finder plus your links. Beats, Loops and Drum Kits are folders on the desktop (placed randomly on every visit and draggable anywhere) and inside Finder; they open as Finder windows. Minimized windows return from the Finder icon (click it while Finder is frontmost, or right-click it for the window list).
+- Shake the mouse and the pointer grows, then returns to normal size, like macOS.
 - On touch devices: tap a folder to open it, drag folders directly, and move windows by their toolbar.
 - Font: SF Pro on Apple devices; Inter (bundled, SIL OFL) elsewhere.
