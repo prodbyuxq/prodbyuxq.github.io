@@ -14,7 +14,7 @@ window.CONTENT = {
   links: {
     youtube:    { label: "YouTube",     url: "https://youtube.com/@prodbyuxq" },
     instagram:  { label: "Instagram",   url: "https://instagram.com/prodbyuxq" },
-    traktrain:  { label: "Traktrain",   url: "https://traktrain.com/prodbyuxq" },   // optional: icon: "assets/icons/traktrain.png"
+    traktrain:  { label: "Traktrain",   url: "https://traktrain.com/prodbyuxq",   icon: "assets/icons/traktrain.png" },   // optional: icon: "assets/icons/traktrain.png"
     email:      { label: "Email",       url: "mailto:xavi33figueroa@gmail.com" },
     spotify:    { label: "Spotify",     url: "https://open.spotify.com/artist/1Pr7WPYDepwu6wEsD1mjwR?si=h1wHzwlHS_62lkWwhB5CfA" },
     appleMusic: { label: "Apple Music", url: "https://music.apple.com/us/artist/prod-uxq/1796065506" }
