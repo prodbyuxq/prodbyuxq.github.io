@@ -29,9 +29,7 @@ window.CONTENT = {
     { title: "Loop 02", file: "assets/audio/loops/loop02.mp3", info: "140 BPM" }
   ],
   drumkits: [
-    { title: "Drum Kit Vol. 1", desc: "Kicks, snares and hi-hats, ready to drag into your DAW.",
+    { title: "Drum Kit Vol. 1", desc: "Coming Soon.",
       cover: "assets/covers/kit1.jpg", url: "https://traktrain.com/prodbyuxq" },
-    { title: "Drum Kit Vol. 2", desc: "One-shots and percussion for trap and ambient.",
-      cover: "assets/covers/kit2.jpg", url: "https://traktrain.com/prodbyuxq" }
   ]
 };
