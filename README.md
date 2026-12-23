@@ -31,3 +31,19 @@ assets/             audio, covers, fonts (Inter), wallpapers (default.webp), ico
 - Shake the mouse and the pointer grows, then returns to normal size, like macOS.
 - On touch devices: tap a folder to open it, drag folders directly, and move windows by their toolbar.
 - Font: SF Pro on Apple devices; Inter (bundled, SIL OFL) elsewhere.
+
+## Phone version (iOS style)
+Phones (touch screen, no hover, short side 500 px or less) are redirected to `ios/`. Computers and tablets always get the macOS desktop.
+
+```
+ios/index.html        phone page
+ios/css/ios.css       phone styles only
+ios/js/icons.js       app icons and symbols
+ios/js/player.js      shared audio + compact and expanded players
+ios/js/apps.js        Beats, Loops, Drum Kits
+ios/js/home.js        home screen, status bar, transitions, navigation
+ios/assets/           phone wallpaper
+```
+Both versions read `data/content.js`, so you add content once. Tracks and drum kits accept an optional `cover` image on phones (tracks) and on both versions (drum kits).
+The detection snippet is at the top of `index.html` and `ios/index.html`; if you change one, change the other.
+To preview the phone version on a computer, use your browser's device toolbar with a phone preset, then reload.

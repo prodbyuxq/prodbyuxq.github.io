@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* Phones get the iOS interface (ios/). Computers and tablets stay on this macOS desktop. Keep in sync with ios/index.html */
+(function () {
+  var m = window.matchMedia, phone = !!m && m("(pointer: coarse)").matches && m("(hover: none)").matches && Math.min(screen.width, screen.height) <= 500;
+  if (phone) { if (window.stop) window.stop(); location.replace("ios/" + location.search + location.hash); }   // stop: don't load or run the desktop on phones
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>prodbyuxq</title>
 <meta name="description" content="Beats, loops and drum kits by prodbyuxq.">

@@ -14,22 +14,24 @@ window.CONTENT = {
   links: {
     youtube:    { label: "YouTube",     url: "https://youtube.com/@prodbyuxq" },
     instagram:  { label: "Instagram",   url: "https://instagram.com/prodbyuxq" },
-    traktrain:  { label: "Traktrain",   url: "https://traktrain.com/prodbyuxq",   icon: "assets/icons/traktrain.png" },
+    traktrain:  { label: "Traktrain",   url: "https://traktrain.com/prodbyuxq" },   // optional: icon: "assets/icons/traktrain.png"
     email:      { label: "Email",       url: "mailto:xavi33figueroa@gmail.com" },
     spotify:    { label: "Spotify",     url: "https://open.spotify.com/artist/1Pr7WPYDepwu6wEsD1mjwR?si=h1wHzwlHS_62lkWwhB5CfA" },
     appleMusic: { label: "Apple Music", url: "https://music.apple.com/us/artist/prod-uxq/1796065506" }
   },
 
   beats: [
-    { title: "homelander @prodbyuxq", file: "assets/audio/beats/homelander @prodbyuxq.mp3", info: "140 BPM" },
-    { title: "Beat 02", file: "assets/audio/beats/beat02.mp3", info: "140 BPM" }
+    { title: "Beat 01", file: "assets/audio/beats/beat01.mp3", info: "140 BPM · Am" },
+    { title: "Beat 02", file: "assets/audio/beats/beat02.mp3", info: "135 BPM · Fm" }
   ],
   loops: [
-    { title: "Loop 01", file: "assets/audio/loops/loop01.mp3", info: "140 BPM" },
-    { title: "Loop 02", file: "assets/audio/loops/loop02.mp3", info: "140 BPM" }
+    { title: "Loop 01", file: "assets/audio/loops/loop01.mp3", info: "128 BPM · Cm" },
+    { title: "Loop 02", file: "assets/audio/loops/loop02.mp3", info: "140 BPM · Gm" }
   ],
   drumkits: [
-    { title: "Drum Kit Vol. 1", desc: "Coming Soon.",
+    { title: "Drum Kit Vol. 1", desc: "Kicks, snares and hi-hats, ready to drag into your DAW.",
       cover: "assets/covers/kit1.jpg", url: "https://traktrain.com/prodbyuxq" },
+    { title: "Drum Kit Vol. 2", desc: "One-shots and percussion for trap and ambient.",
+      cover: "assets/covers/kit2.jpg", url: "https://traktrain.com/prodbyuxq" }
   ]
 };
