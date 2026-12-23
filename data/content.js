@@ -21,17 +21,15 @@ window.CONTENT = {
   },
 
   beats: [
-    { title: "Beat 01", file: "assets/audio/beats/beat01.mp3", info: "140 BPM · Am" },
-    { title: "Beat 02", file: "assets/audio/beats/beat02.mp3", info: "135 BPM · Fm" }
+    { title: "homelander @prodbyuxq", file: "assets/audio/beats/homelander @prodbyuxq.mp3", info: "140 BPM" },
+    { title: "Beat 02", file: "assets/audio/beats/beat02.mp3", info: "135 BPM" }
   ],
   loops: [
-    { title: "Loop 01", file: "assets/audio/loops/loop01.mp3", info: "128 BPM · Cm" },
-    { title: "Loop 02", file: "assets/audio/loops/loop02.mp3", info: "140 BPM · Gm" }
+    { title: "Loop 01", file: "assets/audio/loops/loop01.mp3", info: "128 BPM" },
+    { title: "Loop 02", file: "assets/audio/loops/loop02.mp3", info: "140 BPM" }
   ],
   drumkits: [
-    { title: "Drum Kit Vol. 1", desc: "Kicks, snares and hi-hats, ready to drag into your DAW.",
+    { title: "Drum Kit Vol. 1", desc: "Coming Soon.",
       cover: "assets/covers/kit1.jpg", url: "https://traktrain.com/prodbyuxq" },
-    { title: "Drum Kit Vol. 2", desc: "One-shots and percussion for trap and ambient.",
-      cover: "assets/covers/kit2.jpg", url: "https://traktrain.com/prodbyuxq" }
   ]
 };
