@@ -30,7 +30,11 @@ window.CONTENT = {
     { title: "barck @prodbyuxq", file: "assets/audio/beats/(generic, melodic) barck 140 @prodbyuxq.mp3", info: "140 BPM" },
     { title: "beyond @prodbyuxq", file: "assets/audio/beats/(generic, melodic) beyond 140 @prodbyuxq.mp3", info: "140 BPM" },
     { title: "homelander @prodbyuxq", file: "assets/audio/beats/homelander @prodbyuxq.mp3", info: "135 BPM" },
-    { title: "legends @prodbyuxq", file: "assets/audio/beats/(generic, melodic) legends 138 @prodbyuxq.mp3", info: "138 BPM" },
+     { title: "jack o chica @prodbyuxq", file: "assets/audio/beats/(distorted) jack_o_chica 143 @prodbyuxq.mp3", info: "143 BPM" },
+     { title: "wacky wack @prodbyuxq", file: "assets/audio/beats/(distorted, xaviersobased) wacky_wack 146 @prodbyuxq.mp3", info: "146 BPM" },
+     { title: "twizzymybentley @prodbyuxq", file: "assets/audio/beats/(yeat) twizzymybentley 150 @prodbyuxq.mp3", info: "150 BPM" },
+     { title: "tscray @prodbyuxq", file: "assets/audio/beats/(generic, melodic) tscray 144 @prodbyuxq.mp3", info: "144 BPM" }
+     
   ],
   loops: [
     { title: "Loop 01", file: "assets/audio/loops/loop01.mp3", info: " " },
