@@ -21,15 +21,23 @@ window.CONTENT = {
   },
 
   beats: [
-    { title: "homelander @prodbyuxq", file: "assets/audio/beats/homelander @prodbyuxq.mp3", info: "140 BPM" },
-    { title: "Beat 02", file: "assets/audio/beats/beat02.mp3", info: "135 BPM" }
+    { title: "uwitme2live @prodbyuxq", file: "assets/audio/beats/(sample - jequya) uwitme2live 142 @prodbyuxq.mp3", info: "142 BPM" },
+    { title: "angelz @prodbyuxq", file: "assets/audio/beats/(generic, melodic) angelz 139 @prodbyuxq.mp3", info: "139 BPM" },
+    { title: "lost @prodbyuxq (icemop - fell rmk)", file: "assets/audio/beats/(generic, pierre) (icemop - fell remake) lost 172 @prodbyuxq.mp3", info: "172 BPM" },
+    { title: "tough @prodbyuxq (icemop - fell rmk)", file: "assets/audio/beats/(generic, pierre) (icemop - fell remake) tough 165 @prodbyuxq.mp3", info: "165 BPM" },
+    { title: "Angelicide @prodbyuxq", file: "assets/audio/beats/(edm, ambient, sample) Angelicide 120 @prodbyuxq.mp3", info: "120 BPM" },
+    { title: "eclipse @prodbyuxq", file: "assets/audio/beats/(generic, melodic) eclipse 147 @prodbyuxq.mp3", info: "147 BPM" },
+    { title: "barck @prodbyuxq", file: "assets/audio/beats/(generic, melodic) barck 140 @prodbyuxq.mp3", info: "140 BPM" },
+    { title: "beyond @prodbyuxq", file: "assets/audio/beats/(generic, melodic) beyond 140 @prodbyuxq.mp3", info: "140 BPM" },
+    { title: "homelander @prodbyuxq", file: "assets/audio/beats/homelander @prodbyuxq.mp3", info: "135 BPM" },
+    { title: "legends @prodbyuxq", file: "assets/audio/beats/(generic, melodic) legends 138 @prodbyuxq.mp3", info: "138 BPM" },
   ],
   loops: [
-    { title: "Loop 01", file: "assets/audio/loops/loop01.mp3", info: "128 BPM" },
-    { title: "Loop 02", file: "assets/audio/loops/loop02.mp3", info: "140 BPM" }
+    { title: "Loop 01", file: "assets/audio/loops/loop01.mp3", info: " " },
+    { title: "Loop 02", file: "assets/audio/loops/loop02.mp3", info: " " }
   ],
   drumkits: [
-    { title: "Drum Kit Vol. 1", desc: "Coming Soon.",
+    { title: "Drum Kit 1", desc: "Coming Soon.",
       cover: "assets/covers/kit1.jpg", url: "https://traktrain.com/prodbyuxq" },
   ]
 };
