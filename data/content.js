@@ -20,7 +20,7 @@ window.CONTENT = {
     appleMusic: { label: "Apple Music", url: "https://music.apple.com/us/artist/prod-uxq/1796065506" }
   },
 
-  beats: [
+  beats: [   // template: { title: "name @probyuxq", file: "audio", info: "000 BPM" },
     { title: "uwitme2live @prodbyuxq", file: "assets/audio/beats/(sample - jequya) uwitme2live 142 @prodbyuxq.mp3", info: "142 BPM" },
     { title: "angelz @prodbyuxq", file: "assets/audio/beats/(generic, melodic) angelz 139 @prodbyuxq.mp3", info: "139 BPM" },
     { title: "lost @prodbyuxq (icemop - fell rmk)", file: "assets/audio/beats/(generic, pierre) (icemop - fell remake) lost 172 @prodbyuxq.mp3", info: "172 BPM" },
@@ -33,8 +33,12 @@ window.CONTENT = {
      { title: "jack o chica @prodbyuxq", file: "assets/audio/beats/(distorted) jack_o_chica 143 @prodbyuxq.mp3", info: "143 BPM" },
      { title: "wacky wack @prodbyuxq", file: "assets/audio/beats/(distorted, xaviersobased) wacky_wack 146 @prodbyuxq.mp3", info: "146 BPM" },
      { title: "twizzymybentley @prodbyuxq", file: "assets/audio/beats/(yeat) twizzymybentley 150 @prodbyuxq.mp3", info: "150 BPM" },
-     { title: "tscray @prodbyuxq", file: "assets/audio/beats/(generic, melodic) tscray 144 @prodbyuxq.mp3", info: "144 BPM" }
-     
+     { title: "tscray @prodbyuxq", file: "assets/audio/beats/(generic, melodic) tscray 144 @prodbyuxq.mp3", info: "144 BPM" },
+      { title: "alive @prodbyuxq", file: "assets/audio/beats/(frutiger aero) alive 115 @prodbyuxq.mp3", info: "115 BPM" },
+      { title: "2000s @probyuxq", file: "assets/audio/beats/(frutiger aero) 2000s 120 @prodbyuxq.mp3", info: "120 BPM" },
+      { title: "retrocity @probyuxq", file: "assets/audio/beats/(xaviersobased) retrocity 170 @prodbyuxq.mp3", info: "170 BPM" },
+      { title: "waymore @probyuxq", file: "assets/audio/beats/(generic) waymore 141 @prodbyuxq.mp3", info: "141 BPM" },
+      { title: "kuttup @probyuxq", file: "assets/audio/beats/(dark, rage) kuttup 140 @prodbyuxq.mp3", info: "140 BPM" },
   ],
   loops: [
     { title: "Loop 01", file: "assets/audio/loops/loop01.mp3", info: " " },
