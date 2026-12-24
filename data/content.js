@@ -14,7 +14,7 @@
 window.CONTENT = {
   site: {
     name: "prodbyuxq",
-    wallpaper: "assets/wallpaper.jpg"   // optional; falls back to the built-in wallpaper
+    wallpaper: "assets/wallpapers/wallpaper.jpg"   // optional; falls back to the built-in wallpaper
   },
 
   /* Every external link on the site lives here. */
