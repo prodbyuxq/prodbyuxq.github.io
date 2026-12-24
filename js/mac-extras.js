@@ -63,7 +63,7 @@
   const loopItems = (row) => {
     const t = (C.loops || []).find(x => x.id === row.dataset.id) || {}, win = row.closest(".win");
     return [
-      { label: "Download MIDI", disabled: !t.midiUrl, run: () => download(t.midiUrl, win) },
+      { label: "Download MIDIs", disabled: !t.midiUrl, run: () => download(t.midiUrl, win) },
       { label: "Download Stems", disabled: !t.stemsUrl, run: () => download(t.stemsUrl, win) }
     ];
   };
