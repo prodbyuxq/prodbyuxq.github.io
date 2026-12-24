@@ -44,7 +44,7 @@
   const player = IOS.player = {
     state: st, canVolume,
     on(f) { subs.add(f); return () => subs.delete(f); },
-    track: () => list()[st.i] || null,
+    track: () => { if (st.id) { const j = list().findIndex(t => t.id === st.id); if (j > -1) st.i = j; } return list()[st.i] || null; },
     get playing() { return !a.paused && !a.ended; },
     get time() { return a.currentTime || 0; },
     get duration() { return isFinite(a.duration) ? a.duration : 0; },
@@ -54,11 +54,16 @@
       const l = C[key] || [];
       if (!l[i]) return;
       if (st.key === key && st.i === i && !st.error) { player.toggle(); return; }
-      st.key = key; st.i = i; st.error = "";
+      st.key = key; st.i = i; st.id = l[i].id; st.error = "";
       a.src = url(l[i].file);
       a.play().catch(() => {});             // runs inside the tap, as mobile browsers require
       emit("track");
       mediaSession();
+    },
+    play(key, i) {                            // used by notifications: never pauses
+      const t = (C[key] || [])[i]; if (!t) return;
+      if (st.key === key && st.id === t.id && !st.error) { st.i = i; if (a.paused) a.play().catch(() => {}); emit("track"); }
+      else { st.key = null; player.load(key, i); }
     },
     toggle() { if (st.i < 0) return; if (a.paused) a.play().catch(() => {}); else a.pause(); },
     step(d) {

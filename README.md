@@ -47,3 +47,29 @@ ios/assets/           phone wallpaper
 Both versions read `data/content.js`, so you add content once. Tracks and drum kits accept an optional `cover` image on phones (tracks) and on both versions (drum kits).
 The detection snippet is at the top of `index.html` and `ios/index.html`; if you change one, change the other.
 To preview the phone version on a computer, use your browser's device toolbar with a phone preset, then reload.
+
+## MIDI and stems for a loop (desktop)
+1. Upload the files to `assets/midi/` and `assets/stems/` (stems as one .zip).
+2. In `data/content.js`, add either or both fields to that loop:
+   `{ id: "loop-03", title: "Dreaming", file: "assets/audio/loops/dreaming.mp3", midiUrl: "assets/midi/dreaming.mid", stemsUrl: "assets/stems/dreaming.zip" }`
+An option without a file path appears greyed out. Links to other sites open in a new tab.
+
+## Announce a new beat or loop (desktop and phone)
+1. Add the track to `data/content.js` with a new, permanent `id`.
+2. Add one event to `data/notifications.json` (keep the older ones):
+```json
+{
+  "events": [
+    { "id": "2027-01-05-dreaming", "itemId": "loop-03", "type": "loop", "name": "Dreaming", "date": "2027-01-05T18:00:00Z" }
+  ]
+}
+```
+`id` is unique per announcement, `itemId` is the track's id, `type` is `beat` or `loop`.
+Visitors are told only about events added after their first visit. Open pages check on load, when the tab becomes visible and every 5 minutes.
+
+## Appearance and themes
+Desktop: Settings (gear in the Dock) → Themes. Phone: follows the phone's light/dark setting. Choices are stored in each visitor's browser.
+To add a theme: add its name in `js/mac-extras.js` (`THEMES`), in the list at the top of `index.html`, and a block in `css/themes.css`.
+
+## Spotlight (desktop)
+Ctrl + K searches beats, loops and drum kits by name, folder, details and optional `tags`.

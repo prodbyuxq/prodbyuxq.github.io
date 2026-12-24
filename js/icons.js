@@ -45,6 +45,8 @@
     search: '<circle cx="10.4" cy="10.4" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5.2 5.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
     check: '<path d="m5 12.8 4.4 4.4L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
     viewIcons: '<g fill="currentColor"><rect x="4" y="4" width="6.6" height="6.6" rx="1.5"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.5"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.5"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.5"/></g>',
+    more: '<circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/>',
+    brush: '<path fill="currentColor" d="M20.7 3.3a1.8 1.8 0 0 0-2.5 0l-8 8 2.5 2.5 8-8a1.8 1.8 0 0 0 0-2.500zM9 12.600c-2 0-3.400 1.500-3.400 3.400 0 1.600-1 2.6-2.6 3 1 1.200 2.500 1.800 4 1.800 2.600 0 4.5-1.9 4.500-4.400z"/>',
     viewList: '<g fill="currentColor"><circle cx="5" cy="6.6" r="1.4"/><rect x="8.4" y="5.5" width="11.6" height="2.2" rx="1.1"/><circle cx="5" cy="12" r="1.4"/><rect x="8.4" y="10.9" width="11.6" height="2.2" rx="1.1"/><circle cx="5" cy="17.4" r="1.4"/><rect x="8.4" y="16.3" width="11.6" height="2.2" rx="1.1"/></g>',
     note: '<g fill="currentColor" stroke="currentColor">' + GLYPH.note + "</g>",
     loop: '<g fill="currentColor" stroke="currentColor">' + GLYPH.loop + "</g>",
@@ -78,22 +80,28 @@
   /* ---------- Blue folder (Big Sur+ style) ---------- */
   const FOLDER_BACK = "M14 8H46C50 8 53 9.5 55.5 12L61 18H114C119 18 122 21 122 26V90C122 96 118 100 112 100H16C10 100 6 96 6 90V16C6 11.5 9 8 14 8Z";
   const FOLDER_FRONT = "M6 34C6 29 9.5 26 14 26H114C118.5 26 122 29 122 34V90C122 96 118 100 112 100H16C10 100 6 96 6 90Z";
+  const alts = (studio, cassette) => `<g class="alt alt-studio">${studio}</g><g class="alt alt-cassette">${cassette}</g>`;
+  const mini = (g, x, y, k, c) => g ? `<g transform="translate(${x} ${y}) scale(${k})" fill="${c}" stroke="${c}">${g}</g>` : "";
   const folder = (glyph, plain, dock) => {
     const g = GLYPH[glyph];
     const emblem = g && !plain
       ? `<g transform="translate(47 46) scale(1.45)"><g transform="translate(0 .9)" fill="#fff" stroke="#fff" opacity=".42">${g}</g><g fill="#2d86c8" stroke="#2d86c8" opacity=".62">${g}</g></g>`
       : "";
     return `<svg class="ic-folder" viewBox="${dock ? "4 6 120 98" : "0 0 128 106"}" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
-      <path d="${FOLDER_BACK}" fill="url(#fBack)"/>
+      <g class="base"><path d="${FOLDER_BACK}" fill="url(#fBack)"/>
       <path d="M14 8H46C50 8 53 9.5 55.5 12L61 18H114" fill="none" stroke="#a9e0ff" stroke-opacity=".6" stroke-width="1"/>
       <path d="${FOLDER_FRONT}" fill="url(#fFront)"/>
       <path d="${FOLDER_FRONT}" fill="url(#fShade)"/>
       <path d="M14.5 26.6H113.5" stroke="#e6f7ff" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/>
-      ${emblem}
+      ${emblem}</g>
+      ${alts(
+        `<rect x="8" y="14" width="112" height="86" rx="10" fill="#23262d" stroke="#5a606b" stroke-width="2"/><rect x="18" y="24" width="92" height="7" rx="3.5" fill="#b6ff3b"/><circle cx="20" cy="88" r="3" fill="#8b919c"/><circle cx="108" cy="88" r="3" fill="#8b919c"/>${plain ? "" : mini(g, 44, 42, 1.7, "#e9edf3")}`,
+        `<rect x="6" y="18" width="116" height="80" rx="7" fill="#f3ddb0" stroke="#4a2c1d" stroke-width="4"/><rect x="18" y="28" width="92" height="44" rx="4" fill="#e8662f"/><rect x="30" y="42" width="68" height="20" rx="10" fill="#4a2c1d"/><circle cx="42" cy="52" r="6" fill="#f3ddb0"/><circle cx="86" cy="52" r="6" fill="#f3ddb0"/><path d="M32 98l8-18h48l8 18" fill="none" stroke="#4a2c1d" stroke-width="4"/>${plain ? "" : mini(g, 55, 43, .75, "#f3ddb0")}`)}
     </svg>`;
   };
 
   /* ---------- App icons (viewBox 0 0 100 100) ---------- */
+  const themed = (svg, studio, cassette) => svg.replace(/(<svg[^>]*>)([\s\S]*)<\/svg>/, (m, open, body) => `${open}<g class="base">${body}</g>${alts(studio, cassette)}</svg>`);
   const app = (inner, fill) =>
     `<svg class="ic-app" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
       <path d="${SQ}" fill="${fill}"/>${inner}
@@ -101,11 +109,27 @@
       <path d="${SQ}" fill="none" stroke="url(#edge)" stroke-width="1"/>
     </svg>`;
 
-  const finder = () => app(`
+  const finder = () => themed(app(`
     <path d="M56 8C52 8 49 11 49 16L46 36C44.4 44 40.4 50 38.6 54C37.6 57 39 59.2 42 59.2L49 61V79C49 87 54 91 61 91H80C88 91 93 85 93 76V22C93 13 88 8 80 8Z" fill="url(#fndFace)"/>
     <rect x="23.6" y="28" width="3.6" height="11" rx="1.8" fill="#1d2744"/>
     <rect x="69" y="28" width="3.6" height="11" rx="1.8" fill="#1d2744"/>
-    <path d="M19 65.5Q48 91 77 65.5" fill="none" stroke="#1d2744" stroke-width="2.6" stroke-linecap="round"/>`, "url(#fndBg)");
+    <path d="M19 65.5Q48 91 77 65.5" fill="none" stroke="#1d2744" stroke-width="2.6" stroke-linecap="round"/>`, "url(#fndBg)"),
+    `<rect x="4" y="4" width="92" height="92" rx="18" fill="#23262d" stroke="#5a606b" stroke-width="2"/><g fill="#3a3f49"><rect x="18" y="18" width="29" height="29" rx="6"/><rect x="53" y="53" width="29" height="29" rx="6"/><rect x="18" y="53" width="29" height="29" rx="6"/></g><rect x="53" y="18" width="29" height="29" rx="6" fill="#b6ff3b"/>`,
+    `<rect x="5" y="14" width="90" height="72" rx="9" fill="#f3ddb0" stroke="#4a2c1d" stroke-width="5"/><rect x="17" y="27" width="66" height="34" rx="4" fill="#2f8f83"/><circle cx="35" cy="44" r="8" fill="#f3ddb0" stroke="#4a2c1d" stroke-width="3"/><circle cx="65" cy="44" r="8" fill="#f3ddb0" stroke="#4a2c1d" stroke-width="3"/><path d="M27 86l7-16h32l7 16" fill="none" stroke="#4a2c1d" stroke-width="5"/>`);
+
+  const gearPath = (() => {
+    let d = "";
+    for (let i = 0; i < 10; i++) {
+      [[-.20, 27], [-.12, 34], [.12, 34], [.20, 27]].forEach(([o, r], j) => {
+        const a = (i + o) / 10 * Math.PI * 2;
+        d += (i + j ? "L" : "M") + (50 + r * Math.cos(a)).toFixed(1) + " " + (50 + r * Math.sin(a)).toFixed(1);
+      });
+    }
+    return d + "Z";
+  })();
+  const gear = () => themed(app(`<path d="${gearPath}" fill="#f4f5f7"/><circle cx="50" cy="50" r="17" fill="#7d8088"/><circle cx="50" cy="50" r="7" fill="#f4f5f7"/>`, "#7d8088"),
+    `<rect x="4" y="4" width="92" height="92" rx="18" fill="#23262d" stroke="#5a606b" stroke-width="2"/><circle cx="50" cy="52" r="27" fill="#3a3f49" stroke="#8b919c" stroke-width="3"/><path d="M50 52L68 36" stroke="#b6ff3b" stroke-width="7" stroke-linecap="round"/>`,
+    `<rect x="5" y="5" width="90" height="90" rx="12" fill="#f3ddb0" stroke="#4a2c1d" stroke-width="5"/><circle cx="50" cy="50" r="28" fill="#e8662f" stroke="#4a2c1d" stroke-width="5"/><path d="M50 50V27" stroke="#4a2c1d" stroke-width="7" stroke-linecap="round"/>`);
 
 const youtube = () => app(`
     <rect x="15" y="29" width="70" height="42" rx="13" fill="#ff0033"/>
@@ -127,7 +151,7 @@ const youtube = () => app(`
 
   /* ---------- Menu bar icons ---------- */
   const apple = () =>
-    `<svg viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>`;
+    `<svg viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path class="base" fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>${alts(`<g fill="currentColor"><rect x="10" y="196" width="56" height="120" rx="28"/><rect x="88" y="116" width="56" height="280" rx="28"/><rect x="166" y="56" width="56" height="400" rx="28"/><rect x="244" y="146" width="56" height="220" rx="28"/><rect x="322" y="206" width="56" height="100" rx="28"/></g>`, `<g fill="none" stroke="currentColor" stroke-width="36"><rect x="18" y="116" width="348" height="280" rx="40"/><circle cx="126" cy="256" r="46"/><circle cx="258" cy="256" r="46"/></g>`)}</svg>`;
 
   const spotify = () =>
     `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="49" fill="#1ed760"/>
@@ -151,5 +175,5 @@ const youtube = () => app(`
       <g transform="translate(26 40) scale(2.1)" fill="url(#amBg)" stroke="#f6334f">${GLYPH.note}</g>
       <text x="50" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#9a9aa2" font-family="inherit">${String(ext || "").toUpperCase()}</text></svg>`;
 
-  window.ICONS = { audioDoc, mountDefs, sym, folder, finder, youtube, instagram, traktrain, mail, apple, spotify, appleMusic, file, GLYPH };
+  window.ICONS = { gear, audioDoc, mountDefs, sym, folder, finder, youtube, instagram, traktrain, mail, apple, spotify, appleMusic, file, GLYPH };
 })();

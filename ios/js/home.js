@@ -85,7 +85,10 @@
       io = new IntersectionObserver(([e]) => nv.classList.toggle("scrolled", !e.isIntersecting), { root: screen.querySelector(".scroller"), threshold: 0 });
       io.observe(screen.querySelector("h1"));
     }
-    current = { id, screen, destroy: () => { destroy(); if (io) io.disconnect(); } };
+    const state = { destroy };
+    current = { id, screen,
+      rebuild: () => { state.destroy(); state.destroy = def.build(screen.querySelector(".body")); },
+      destroy: () => { state.destroy(); if (io) io.disconnect(); } };
     root.dataset.app = id;
     root.dataset.tone = "dark";
     home.inert = true;
@@ -125,12 +128,35 @@
   }
 
   /* ---------- navigation: in-app buttons, gestures and the phone's own Back button ---------- */
-  let depth = 0;
+  let depth = 0, pending = null;
+  /* mark one exact track in the open app and bring it into view */
+  function pick(id) {
+    if (!current) return;
+    const find = () => [...current.screen.querySelectorAll("[data-id]")].find(n => n.dataset.id === id);
+    let target = find();
+    if (!target) { current.rebuild(); target = find(); }          // published after this list was drawn
+    current.screen.querySelectorAll(".picked").forEach(n => n.classList.remove("picked"));
+    if (!target) return;
+    target.classList.add("picked");
+    const box = current.screen.querySelector(".scroller");
+    let y = 0; for (let n = target; n && n !== box; n = n.offsetParent) y += n.offsetTop;
+    box.scrollTop = y - box.clientHeight / 2;
+  }
   const push = () => { history.pushState({ ios: ++depth }, ""); };
   const nav = IOS.nav = {
     openApp(id) { if (current) return; push(); openApp(id); },
     openSheet() { if (IOS.playerUI.open) return; push(); IOS.playerUI.show(); home.inert = true; },
-    back() { if (depth > 0) history.back(); }
+    back() { if (depth > 0) history.back(); },
+    openCenter() { if (IOS.center.open) return; push(); IOS.center.show(); },
+    /* open Beats/Loops on one exact file and play it */
+    reveal(key, id) {
+      const i = (C[key] || []).findIndex(t => t.id === id);
+      if (i > -1) IOS.player.play(key, i);                      // inside the tap, as browsers require
+      const other = current && current.id !== key;
+      const layers = (IOS.center.open ? 1 : 0) + (IOS.playerUI.open ? 1 : 0) + (other ? 1 : 0);
+      const then = () => { if (!current) { push(); openApp(key); } pick(id); };
+      if (layers) { pending = then; history.go(-layers); } else then();
+    }
   };
   addEventListener("popstate", e => {
     const target = (e.state && e.state.ios) || 0;
@@ -138,9 +164,11 @@
     let steps = depth - target;
     depth = target;
     while (steps--) {
-      if (IOS.playerUI.open) { IOS.playerUI.hide(); home.inert = !!current; }
+      if (IOS.center.open) IOS.center.hide();
+      else if (IOS.playerUI.open) { IOS.playerUI.hide(); home.inert = !!current; }
       else closeApp();
     }
+    if (pending) { const run = pending; pending = null; run(); }
   });
   if (history.state && history.state.ios) history.replaceState(null, "");   // fresh start after a reload
 

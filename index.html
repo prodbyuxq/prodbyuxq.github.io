@@ -6,7 +6,11 @@
 /* Phones get the iOS interface (ios/). Computers and tablets stay on this macOS desktop. Keep in sync with ios/index.html */
 (function () {
   var m = window.matchMedia, phone = !!m && m("(pointer: coarse)").matches && m("(hover: none)").matches && Math.min(screen.width, screen.height) <= 500;
-  if (phone) { if (window.stop) window.stop(); location.replace("ios/" + location.search + location.hash); }   // stop: don't load or run the desktop on phones
+  if (phone) { if (window.stop) window.stop(); location.replace("ios/" + location.search + location.hash); return; }   // stop: don't load or run the desktop on phones
+  /* apply this visitor's saved appearance before the first paint */
+  var r = document.documentElement, get = function (k, ok, d) { try { var v = localStorage.getItem(k); return ok.indexOf(v) > -1 ? v : d; } catch (e) { return d; } };
+  r.dataset.mode = get("pbx.mac.mode", ["light", "dark"], "light");
+  r.dataset.theme = get("pbx.mac.theme", ["macos", "studio", "cassette"], "macos");
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -16,6 +20,8 @@
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/themes.css">
 </head>
 <body>
 <div id="wall"></div>
@@ -41,6 +47,8 @@
 
 <script src="data/content.js"></script>
 <script src="js/icons.js"></script>
+<script src="js/publications.js"></script>
 <script src="js/app.js"></script>
+<script src="js/mac-extras.js"></script>
 </body>
 </html>

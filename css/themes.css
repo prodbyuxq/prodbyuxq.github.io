@@ -1,0 +1,150 @@
+/* Two original desktop themes. Each only restyles; windows, audio and menus keep working.
+   To add another: add its name in js/mac-extras.js (THEMES) and a block here. */
+
+/* ==========================================================
+   STUDIO — a rack of hardware: graphite, square edges, lime LEDs
+   ========================================================== */
+html[data-theme=studio]{--accent:#4d7c0f;--label:#e9edf3;--label-2:#98a0ad;--ui:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;color-scheme:dark}
+html[data-theme=studio] body{font-family:var(--ui);font-size:12px;color:var(--label)}
+html[data-theme=studio] svg .base{display:none}
+html[data-theme=studio] svg .alt-studio{display:inline}
+html[data-theme=studio] #wall{background:#14161a url("../assets/wallpapers/studio.svg") center/cover no-repeat!important}
+html[data-theme=studio] #menubar{background:#1b1d22;color:#e9edf3;text-shadow:none;border-bottom:2px solid #b6ff3b}
+html[data-theme=studio] :is(.mb,.extra,#clock){border-radius:2px}
+html[data-theme=studio] :is(.mb.open,.mb:active,.extra:hover){background:#3a3f49}
+html[data-theme=studio] #dock{border-radius:6px;background:repeating-linear-gradient(90deg,#262a31 0 3px,#23262d 3px 6px);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 0 0 2px #5a606b,0 14px 34px rgba(0,0,0,.6)}
+html[data-theme=studio] #dock::before{display:none}
+html[data-theme=studio] .dsep{background:#5a606b}
+html[data-theme=studio] .di .dot{width:8px;height:3px;margin-left:-4px;border-radius:0;background:#b6ff3b;box-shadow:0 0 6px #b6ff3b}
+html[data-theme=studio] .tip{background:#0d0e11;border-radius:2px;box-shadow:0 0 0 1px #5a606b}
+html[data-theme=studio] .dsk .lb{border-radius:2px}
+html[data-theme=studio] .dsk.sel .gi{background:rgba(182,255,59,.14);border-radius:4px}
+html[data-theme=studio] .dsk.sel .lb{background:#b6ff3b;color:#14161a}
+html[data-theme=studio] #marquee{background:rgba(182,255,59,.12);border-color:#b6ff3b}
+html[data-theme=studio] .win{border-radius:5px;background:#23262d;box-shadow:0 0 0 1px #3a3f49,0 12px 30px rgba(0,0,0,.5)}
+html[data-theme=studio] .win.active{box-shadow:0 0 0 1px #8b919c,0 26px 70px rgba(0,0,0,.65)}
+html[data-theme=studio] .win.max{border-radius:0}
+html[data-theme=studio] .win::after{box-shadow:none}
+html[data-theme=studio] .lights button{border-radius:2px;background:#3a3f49!important;border:1px solid #6b7280!important;color:#e9edf3}
+html[data-theme=studio] .lights button svg{opacity:1}
+html[data-theme=studio] .lights .r:hover{background:#ef4444!important}
+html[data-theme=studio] .lights :is(.y,.g):hover{background:#4d7c0f!important}
+html[data-theme=studio] .side{left:0;top:0;bottom:0;width:200px;border-radius:0;background:#1b1d22;box-shadow:inset -1px 0 0 #3a3f49}
+html[data-theme=studio] .side h6{color:#b6ff3b;text-transform:uppercase;letter-spacing:.08em}
+html[data-theme=studio] .si{border-radius:2px;color:var(--label)}
+html[data-theme=studio] .si .sym{color:#b6ff3b!important}
+html[data-theme=studio] .si:hover{background:#2c3038}
+html[data-theme=studio] .si.on{background:#3a3f49;box-shadow:inset 3px 0 0 #b6ff3b}
+html[data-theme=studio] :is(.pane,.toolbar,.status){background:#23262d;border-radius:0}
+html[data-theme=studio] .toolbar{border-bottom:1px solid #3a3f49}
+html[data-theme=studio] .tbtitle{text-transform:uppercase;letter-spacing:.08em;color:#e9edf3}
+html[data-theme=studio] :is(.pill,.search){border-radius:3px;background:#14161a;box-shadow:0 0 0 1px #3a3f49;color:#e9edf3}
+html[data-theme=studio] :is(.tbtn,.seg .tbtn){border-radius:2px;color:#e9edf3}
+html[data-theme=studio] :is(.tbtn.on,.tbtn:hover:not(:disabled)){background:#3a3f49}
+html[data-theme=studio] :is(.np,.st-box){border-radius:4px;background:#14161a;box-shadow:0 0 0 1px #3a3f49}
+html[data-theme=studio] .art{border-radius:3px;background:repeating-linear-gradient(90deg,#2c3038 0 6px,#23262d 6px 10px);box-shadow:0 0 0 1px #5a606b;color:#b6ff3b}
+html[data-theme=studio] .cb{border-radius:3px;color:#e9edf3}
+html[data-theme=studio] .cb:hover{background:#3a3f49}
+html[data-theme=studio] .cb.big{background:#b6ff3b;color:#14161a}
+html[data-theme=studio] input[type=range]{border-radius:0;background:linear-gradient(90deg,#b6ff3b var(--p,0%),#3a3f49 var(--p,0%))}
+html[data-theme=studio] input[type=range]::-webkit-slider-thumb{width:6px;height:16px;border-radius:1px;background:#e9edf3}
+html[data-theme=studio] .lh{background:#1b1d22;box-shadow:0 1px 0 #3a3f49;text-transform:uppercase}
+html[data-theme=studio] .row:nth-child(even){background:rgba(255,255,255,.03)}
+html[data-theme=studio] .row:hover:not(.on){background:#2c3038}
+html[data-theme=studio] .row.on,html[data-theme=studio] .win:not(.active) .row.on{background:#b6ff3b;color:#14161a}
+html[data-theme=studio] .row.on :is(.dt,.kd,.more){color:#2c3038}
+html[data-theme=studio] .row.on .more:is(:hover,.open){background:rgba(0,0,0,.14);color:#14161a}
+html[data-theme=studio] .row .eq{border-radius:2px;background:#14161a}
+html[data-theme=studio] .row .eq i{background:#b6ff3b}
+html[data-theme=studio] :is(.fi.sel .gi){background:rgba(182,255,59,.14)}
+html[data-theme=studio] :is(.fi.sel span,.win:not(.active) .fi.sel span){background:#b6ff3b;color:#14161a}
+html[data-theme=studio] .more{color:var(--label-2)}
+html[data-theme=studio] .more:is(:hover,.open){background:#3a3f49;color:#fff}
+html[data-theme=studio] .card{border-radius:4px;background:#1b1d22;box-shadow:0 0 0 1px #3a3f49}
+html[data-theme=studio] .card.picked{box-shadow:0 0 0 3px #b6ff3b}
+html[data-theme=studio] .cv{background:repeating-linear-gradient(135deg,#2c3038 0 10px,#23262d 10px 20px);color:#b6ff3b}
+html[data-theme=studio] .btn{border-radius:2px;background:#b6ff3b;color:#14161a;box-shadow:none;text-transform:uppercase}
+html[data-theme=studio] :is(.menu,.sp-panel,.toast,.nc-item,.nc-panel h2,.nc-empty){border-radius:4px;background:#1b1d22;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--label);box-shadow:0 0 0 1px #5a606b,0 14px 36px rgba(0,0,0,.6)}
+html[data-theme=studio] :is(.mi,.sp-hit){border-radius:2px}
+html[data-theme=studio] :is(.mi:hover:not(.dis),.sp-hit[aria-selected=true]){background:#b6ff3b;color:#14161a}
+html[data-theme=studio] .sp-hit[aria-selected=true] :is(.sp-info,.sp-type){color:#2c3038}
+html[data-theme=studio] .mi.dis{color:#5a606b}
+html[data-theme=studio] .msep{background:#3a3f49}
+html[data-theme=studio] .sp-results:not(:empty){border-color:#3a3f49}
+html[data-theme=studio] .sp-bar input::placeholder{color:#6b7280}
+html[data-theme=studio] .toast,html[data-theme=studio] .nc-item{border-left:4px solid #b6ff3b}
+html[data-theme=studio] .st-opt[aria-checked=true] .st-prev{box-shadow:0 0 0 3px #b6ff3b}
+
+/* ==========================================================
+   CASSETTE — warm tape-label stationery: cream, ink outlines, hard shadows
+   ========================================================== */
+html[data-theme=cassette]{--accent:#b8431a;--label:#3b2316;--label-2:#8a6a50;--ui:"Trebuchet MS","Avenir Next",Verdana,sans-serif;color-scheme:light}
+html[data-theme=cassette] body{font-family:var(--ui)}
+html[data-theme=cassette] svg .base{display:none}
+html[data-theme=cassette] svg .alt-cassette{display:inline}
+html[data-theme=cassette] #wall{background:#f6c453 url("../assets/wallpapers/cassette.svg") center bottom/cover no-repeat!important}
+html[data-theme=cassette] #menubar{background:#f3ddb0;color:#3b2316;text-shadow:none;border-bottom:3px solid #4a2c1d}
+html[data-theme=cassette] :is(.mb.open,.mb:active,.extra:hover){background:#e8662f;color:#fff}
+html[data-theme=cassette] #dock{border-radius:10px;background:#f3ddb0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 0 0 3px #4a2c1d,6px 6px 0 3px #4a2c1d}
+html[data-theme=cassette] #dock::before{display:none}
+html[data-theme=cassette] .dsep{background:#4a2c1d;width:2px}
+html[data-theme=cassette] .di .dot{background:#b8431a;width:6px;height:6px;margin-left:-3px;box-shadow:none}
+html[data-theme=cassette] .tip{background:#4a2c1d;color:#fbf0d5;border-radius:3px}
+html[data-theme=cassette] .dsk .lb{background:#fbf0d5;color:#3b2316;text-shadow:none;border-radius:2px}
+html[data-theme=cassette] .dsk.sel .gi{background:rgba(74,44,29,.18);border-radius:4px}
+html[data-theme=cassette] .dsk.sel .lb{background:#4a2c1d;color:#fbf0d5}
+html[data-theme=cassette] #marquee{background:rgba(74,44,29,.14);border:2px dashed #4a2c1d}
+html[data-theme=cassette] .win{border-radius:8px;background:#f3ddb0;box-shadow:0 0 0 3px #4a2c1d,6px 6px 0 3px rgba(74,44,29,.55)}
+html[data-theme=cassette] .win.active{box-shadow:0 0 0 3px #4a2c1d,10px 10px 0 3px rgba(74,44,29,.85)}
+html[data-theme=cassette] .win.max{border-radius:0}
+html[data-theme=cassette] .win::after{box-shadow:none}
+html[data-theme=cassette] .lights button{border-radius:3px;border:2px solid #4a2c1d!important;color:#4a2c1d}
+html[data-theme=cassette] .lights button svg{opacity:1}
+html[data-theme=cassette] .lights .r{background:#e8662f!important}
+html[data-theme=cassette] .lights .y{background:#f6c453!important}
+html[data-theme=cassette] .lights .g{background:#59b3a6!important}
+html[data-theme=cassette] .side{left:0;top:0;bottom:0;width:200px;border-radius:0;background:#f3ddb0;box-shadow:inset -3px 0 0 #4a2c1d}
+html[data-theme=cassette] .side h6{color:#b8431a;font-style:italic;font-size:12px}
+html[data-theme=cassette] .si{border-radius:3px;color:var(--label)}
+html[data-theme=cassette] .si .sym{color:#2f8f83!important}
+html[data-theme=cassette] .si.on{background:#fbf0d5;box-shadow:0 0 0 2px #4a2c1d}
+html[data-theme=cassette] :is(.pane,.toolbar,.status){background:#fbf0d5;border-radius:0}
+html[data-theme=cassette] .toolbar{border-bottom:3px solid #4a2c1d}
+html[data-theme=cassette] .status{border-top:2px dashed #c9a675}
+html[data-theme=cassette] :is(.pill,.search){border-radius:4px;background:#fff8e6;box-shadow:0 0 0 2px #4a2c1d;color:#3b2316}
+html[data-theme=cassette] :is(.tbtn,.seg .tbtn){border-radius:3px;color:#3b2316}
+html[data-theme=cassette] :is(.tbtn.on,.tbtn:hover:not(:disabled)){background:#f6c453}
+html[data-theme=cassette] :is(.np,.st-box){border-radius:6px;background:repeating-linear-gradient(#fff8e6 0 23px,#ecd9b0 23px 24px);box-shadow:0 0 0 2px #4a2c1d}
+html[data-theme=cassette] .art{border-radius:6px;background:linear-gradient(#f6c453 0 34%,#e8662f 34% 67%,#2f8f83 67%);box-shadow:0 0 0 3px #4a2c1d}
+html[data-theme=cassette] .cb{border-radius:4px;color:#3b2316}
+html[data-theme=cassette] .cb:hover{background:#f6c453}
+html[data-theme=cassette] .cb.big{background:#e8662f;color:#fff;box-shadow:0 0 0 2px #4a2c1d}
+html[data-theme=cassette] input[type=range]{height:6px;background:linear-gradient(90deg,#e8662f var(--p,0%),#e3cc9c var(--p,0%));box-shadow:0 0 0 1px #4a2c1d}
+html[data-theme=cassette] input[type=range]::-webkit-slider-thumb{width:12px;height:12px;border-radius:2px;background:#fbf0d5;box-shadow:0 0 0 2px #4a2c1d}
+html[data-theme=cassette] .lh{background:#f3ddb0;box-shadow:0 2px 0 #4a2c1d;color:#3b2316}
+html[data-theme=cassette] .row:nth-child(even){background:rgba(74,44,29,.06)}
+html[data-theme=cassette] .row:hover:not(.on){background:#f9e3a8}
+html[data-theme=cassette] .row.on,html[data-theme=cassette] .win:not(.active) .row.on{background:#4a2c1d;color:#fbf0d5}
+html[data-theme=cassette] .row.on :is(.dt,.kd,.more){color:#f6c453}
+html[data-theme=cassette] :is(.fi.sel span,.win:not(.active) .fi.sel span){background:#4a2c1d;color:#fbf0d5}
+html[data-theme=cassette] .more:is(:hover,.open){background:#f6c453;color:#3b2316}
+html[data-theme=cassette] .card{border-radius:6px;background:#fff8e6;box-shadow:0 0 0 2px #4a2c1d,4px 4px 0 2px rgba(74,44,29,.6)}
+html[data-theme=cassette] .card.picked{box-shadow:0 0 0 4px #e8662f}
+html[data-theme=cassette] .cv{background:linear-gradient(#f6c453 0 34%,#e8662f 34% 67%,#2f8f83 67%);color:#fbf0d5}
+html[data-theme=cassette] .btn{border-radius:4px;background:#e8662f;box-shadow:0 0 0 2px #4a2c1d}
+html[data-theme=cassette] :is(.menu,.sp-panel,.toast,.nc-item,.nc-panel h2,.nc-empty){border-radius:6px;background:#fbf0d5;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--label);box-shadow:0 0 0 2px #4a2c1d,5px 5px 0 2px rgba(74,44,29,.7)}
+html[data-theme=cassette] :is(.mi,.sp-hit){border-radius:3px}
+html[data-theme=cassette] :is(.mi:hover:not(.dis),.sp-hit[aria-selected=true]){background:#e8662f;color:#fff}
+html[data-theme=cassette] .mi.dis{color:#bfa57f}
+html[data-theme=cassette] .msep{height:2px;background:#d9bd8b}
+html[data-theme=cassette] .sp-results:not(:empty){border-top:2px solid #4a2c1d}
+html[data-theme=cassette] .nc-list{padding:4px 10px 20px 4px}
+html[data-theme=cassette] .st-opt[aria-checked=true] .st-prev{box-shadow:0 0 0 3px #e8662f}
+
+/* inactive windows keep the theme's colours */
+html[data-theme=studio] .win:not(.active) .side{background:#1b1d22}
+html[data-theme=studio] .win:not(.active) .toolbar{background:#23262d}
+html[data-theme=studio] .win:not(.active) .tbtitle{color:#6b7280}
+html[data-theme=cassette] .win:not(.active) .side{background:#f3ddb0}
+html[data-theme=cassette] .win:not(.active) .toolbar{background:#fbf0d5}
+html[data-theme=cassette] .win:not(.active) .tbtitle{color:#8a6a50}

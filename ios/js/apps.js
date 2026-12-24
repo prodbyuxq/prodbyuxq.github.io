@@ -31,7 +31,7 @@
       build(box) {
         const list = C.beats || [];
         box.innerHTML = list.length
-          ? `<div class="group">${list.map((t, i) => `<button type="button" class="row" data-i="${i}">${IOS.art(t, "beats")}<span class="tx"><b>${esc(t.title)}</b><small>${esc(t.info)}</small></span>${EQ}</button>`).join("")}</div>${count(list.length, "beat")}`
+          ? `<div class="group">${list.map((t, i) => `<button type="button" class="row" data-i="${i}" data-id="${esc(t.id)}">${IOS.art(t, "beats")}<span class="tx"><b>${esc(t.title)}</b><small>${esc(t.info)}</small></span>${EQ}</button>`).join("")}</div>${count(list.length, "beat")}`
           : empty("beats");
         return audio(box, "beats");
       }
@@ -41,7 +41,7 @@
       build(box) {
         const list = C.loops || [];
         box.innerHTML = list.length
-          ? `<div class="tiles">${list.map((t, i) => `<button type="button" class="tile" data-i="${i}"><span class="cover">${IOS.art(t, "loops")}${EQ}</span><b>${esc(t.title)}</b><small>${esc(t.info)}</small></button>`).join("")}</div>${count(list.length, "loop")}`
+          ? `<div class="tiles">${list.map((t, i) => `<button type="button" class="tile" data-i="${i}" data-id="${esc(t.id)}"><span class="cover">${IOS.art(t, "loops")}${EQ}</span><b>${esc(t.title)}</b><small>${esc(t.info)}</small></button>`).join("")}</div>${count(list.length, "loop")}`
           : empty("loops");
         return audio(box, "loops");
       }

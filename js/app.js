@@ -61,7 +61,8 @@ const FOLDERS = {
   drumkits: { label: "Drum Kits", glyph: "drum", kind: "kits"  }
 };
 const FKEYS = Object.keys(FOLDERS);
-const LOCS = { home: { label: SITE, glyph: "house", kind: "home" }, ...FOLDERS };
+const LOCS = { home: { label: SITE, glyph: "house", kind: "home" }, ...FOLDERS, settings: { label: "Settings", glyph: "house", kind: "settings" } };
+const idsOf = key => (C[key] || []).map(t => t.id);
 
 const KIND = { mp3: "MP3 audio", wav: "WAV audio", m4a: "MPEG-4 audio", aac: "AAC audio", ogg: "Ogg audio", flac: "FLAC audio", aif: "AIFF audio", aiff: "AIFF audio" };
 const extOf = f => String(f || "").split(/[?#]/)[0].split(".").pop().toLowerCase();
@@ -183,11 +184,12 @@ const Player = (() => {
     get time() { return a.currentTime || 0; },
     get duration() { return isFinite(a.duration) ? a.duration : 0; },
     get volume() { return vol; },
-    track() { return list()[st.i] || null; },
+    track() { api.remap(); return list()[st.i] || null; },
+    remap() { if (st.id) { const j = list().findIndex(t => t.id === st.id); if (j > -1) st.i = j; } },
     load(key, i, owner) {
       const l = C[key] || [];
       if (!l[i]) return;
-      st.key = key; st.i = i; st.error = "";
+      st.key = key; st.i = i; st.id = l[i].id; st.error = "";
       if (owner != null) st.owner = owner;
       a.src = l[i].file;
       a.play().catch(() => {});
@@ -195,13 +197,18 @@ const Player = (() => {
       setMediaSession();
     },
     toggle() { if (st.i < 0) return; if (a.paused) a.play().catch(() => {}); else a.pause(); },
-    step(d) { const l = list(); if (!l.length) return; api.load(st.key, (st.i + d + l.length) % l.length); },
+    play(key, i, owner) {
+      const t = (C[key] || [])[i]; if (!t) return;
+      if (st.key === key && st.id === t.id && !st.error) { st.i = i; if (owner != null) st.owner = owner; if (a.paused) a.play().catch(() => {}); emit("track"); }
+      else api.load(key, i, owner);
+    },
+    step(d) { api.remap(); const l = list(); if (!l.length) return; api.load(st.key, (st.i + d + l.length) % l.length); },
     seekBy(s) { if (!api.duration) return; a.currentTime = clamp(a.currentTime + s, 0, api.duration); },
     seekTo(f) { if (api.duration) a.currentTime = clamp(f, 0, 1) * api.duration; },
     setVolume(v) { vol = clamp(v, 0, 1); a.volume = vol; emit("vol"); },
     stop() {
       a.pause(); a.removeAttribute("src"); a.load();
-      st.key = null; st.i = -1; st.owner = null; st.error = "";
+      st.key = null; st.i = -1; st.id = null; st.owner = null; st.error = "";
       emit("track");
     }
   };
@@ -360,6 +367,7 @@ function closeWin(w) {
   const fin = () => {
     w.el.remove();
     const i = wins.indexOf(w); if (i > -1) wins.splice(i, 1);
+    Dock.sync();
     if (wasActive) focusTop();
   };
   a.onfinish = fin; a.oncancel = fin;
@@ -373,7 +381,7 @@ const GENIE_EASE = bezier(.5, 0, .35, 1);
 const smooth = x => x * x * (3 - 2 * x);
 function genie(w) {
   const node = w.el, W = node.offsetWidth, H = node.offsetHeight;
-  const r = node.getBoundingClientRect(), t = Dock.rectOf("finder");
+  const r = node.getBoundingClientRect(), t = Dock.rectOf(w.kind === "settings" ? "settings" : "finder");
   const tx = t.left + t.width / 2 - r.left, ty = t.top + t.height * .5 - r.top;
   const N = 24, M = 10, frames = [];
   for (let i = 0; i <= N; i++) {
@@ -479,7 +487,7 @@ function openFolder(key, o = {}) {
 }
 
 function finderClick() {
-  const live = wins.filter(w => !w.closing);
+  const live = wins.filter(w => !w.closing && w.kind !== "settings");
   if (!live.length) return openFinder("home", { from: Dock.pointOf("finder") });
   const minis = live.filter(w => w.mini).sort((x, y) => (y.miniAt || 0) - (x.miniAt || 0));
   /* Like macOS: first click brings Finder forward, a click while it is already
@@ -487,6 +495,50 @@ function finderClick() {
   if (live.some(w => !w.mini) && !activeWin()) return focusTop();
   if (minis.length) return restore(minis[0]);
   focusTop();
+}
+
+/* System Settings: one window, reused */
+function openSettings() {
+  let w = wins.find(x => x.kind === "settings" && !x.closing);
+  if (w) { focusWin(w); return w; }
+  w = { id: ++seq, kind: "settings", nav: { stack: ["settings"], i: 0 }, mini: false, max: false, rest: null, unsub: null };
+  const node = el("section", "win settings-win");
+  node.setAttribute("role", "group");
+  node.setAttribute("aria-label", "Settings");
+  node.innerHTML = window.PBXSettings.template(lightsMarkup(), resizeMarkup());
+  w.el = node;
+  winLayer.append(node);
+  const wa = work(), r = defaultRect(wins.length);
+  if (!mobile()) { r.w = Math.max(MIN_W, Math.min(720, wa.w - 80)); r.x = clamp(r.x + 70, 0, Math.max(0, wa.w - r.w)); }
+  setRect(w, r);
+  wins.push(w);
+  wire(w);
+  window.PBXSettings.mount(node);
+  activate(w);
+  animOpen(w, Dock.pointOf("settings"));
+  Dock.sync();
+  return w;
+}
+
+/* Show one exact beat / loop / kit in Finder (and optionally play it) */
+function reveal(key, id, o = {}) {
+  const items = C[key] || [];
+  const i = items.findIndex(t => t.id === id);
+  const finders = wins.filter(x => x.kind !== "settings" && !x.closing);
+  let w = finders.find(x => cur(x) === key)
+    || finders.sort((a, b) => (+b.el.style.zIndex || 0) - (+a.el.style.zIndex || 0))[0];
+  if (w) {
+    focusWin(w);
+    if (cur(w) !== key) go(w, key); else render(w);          // re-render picks up newly published items
+  } else w = openFinder(key, { from: Dock.pointOf("finder") });
+  if (i < 0) return w;
+  w.pick = id;
+  if (w.redraw) w.redraw();
+  if (o.play && key !== "drumkits") Player.play(key, i, w.id);  // synchronous: still inside the user's click
+  const target = $(`[data-id="${CSS.escape(id)}"]`, w.el);
+  if (target) { const box = $(".content", w.el); let y = 0; for (let n = target; n && n !== box; n = n.offsetParent) y += n.offsetTop;
+    if (y < box.scrollTop + 30 || y + target.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = y - box.clientHeight / 2; }
+  return w;
 }
 
 function go(w, loc, push = true) {
@@ -498,12 +550,15 @@ function back(w) { if (w.nav.i > 0) { w.nav.i--; render(w); } }
 function fwd(w) { if (w.nav.i < w.nav.stack.length - 1) { w.nav.i++; render(w); } }
 
 /* ----- Window markup & behaviour ----- */
-function template() {
-  const lights = `<div class="lights" role="group" aria-label="Window controls">
+const lightsMarkup = () => `<div class="lights" role="group" aria-label="Window controls">
     <button class="r" type="button" aria-label="Close"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.6 1.6l4.8 4.8M6.4 1.6L1.6 6.4" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg></button>
     <button class="y" type="button" aria-label="Minimize"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.2 4h5.6" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg></button>
     <button class="g" type="button" aria-label="Zoom"><svg viewBox="0 0 8 8" aria-hidden="true"><path fill="currentColor" d="M1.3 6.7V3.2L4.8 6.7zM6.7 1.3v3.5L3.2 1.3z"/></svg></button>
   </div>`;
+const resizeMarkup = () => ["n", "s", "e", "w", "ne", "nw", "se", "sw"].map(d => `<i class="rz ${d}" data-d="${d}"></i>`).join("");
+
+function template() {
+  const lights = lightsMarkup();
   const item = k => `<button class="si" type="button" data-k="${k}">${I.sym(LOCS[k].glyph)}<span>${esc(LOCS[k].label)}</span></button>`;
   return `${lights}
     <aside class="side"><div class="sidetop drag"></div>
@@ -521,7 +576,7 @@ function template() {
       <div class="content"></div>
       <div class="status" aria-live="polite"></div>
     </div>
-    ${["n", "s", "e", "w", "ne", "nw", "se", "sw"].map(d => `<i class="rz ${d}" data-d="${d}"></i>`).join("")}`;
+    ${resizeMarkup()}`;
 }
 
 function wire(w) {
@@ -531,6 +586,12 @@ function wire(w) {
   $(".r", n).addEventListener("click", () => closeWin(w));
   $(".y", n).addEventListener("click", () => minimize(w));
   $(".g", n).addEventListener("click", () => zoom(w));
+  if (w.kind !== "settings") wireFinder(w);
+  wireChrome(w);
+}
+
+function wireFinder(w) {
+  const n = w.el;
   $(".bk", n).addEventListener("click", () => back(w));
   $(".fw", n).addEventListener("click", () => fwd(w));
   $$(".si", n).forEach(b => b.addEventListener("click", () => go(w, b.dataset.k)));
@@ -551,6 +612,10 @@ function wire(w) {
   const content = $(".content", n), pane = $(".pane", n);
   content.addEventListener("scroll", () => pane.classList.toggle("scrolled", content.scrollTop > 2), { passive: true });
 
+}
+
+function wireChrome(w) {
+  const n = w.el;
   /* Move the window by its toolbar / sidebar header (GPU-translated, committed on release) */
   $$(".drag", n).forEach(h => {
     h.addEventListener("dblclick", e => { if (!e.target.closest("button,input,label,a")) zoom(w); });
@@ -609,7 +674,7 @@ function paintView(w) {
 function render(w) {
   const loc = cur(w), meta = LOCS[loc], n = w.el;
   if (w.unsub) { w.unsub(); w.unsub = null; }
-  w.onSearch = null; w.redraw = null; w.q = "";
+  w.onSearch = null; w.redraw = null; w.q = ""; w.pick = null;
   const input = $(".search input", n);
   input.value = ""; $(".search", n).classList.remove("open");
   if (!w.userView) w.view = meta.kind === "home" ? "icons" : "list";
@@ -656,12 +721,12 @@ function kitsView(w, v) {
     const q = w.q.trim().toLowerCase();
     const list = all.filter(d => (d.title + " " + (d.desc || "")).toLowerCase().includes(q));
     v.innerHTML = list.length
-      ? `<div class="grid">${list.map(d => `<article class="card"><div class="cv">${I.sym("drum")}${d.cover ? `<img src="${esc(d.cover)}" alt="${esc(d.title)} cover" loading="lazy" decoding="async" draggable="false">` : ""}</div><div class="tx"><b>${esc(d.title)}</b><p>${esc(d.desc)}</p>${d.url ? `<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Get</a>` : ""}</div></article>`).join("")}</div>`
+      ? `<div class="grid">${list.map(d => `<article class="card${w.pick && w.pick === d.id ? " picked" : ""}" data-id="${esc(d.id)}"><div class="cv">${I.sym("drum")}${d.cover ? `<img src="${esc(d.cover)}" alt="${esc(d.title)} cover" loading="lazy" decoding="async" draggable="false">` : ""}</div><div class="tx"><b>${esc(d.title)}</b><p>${esc(d.desc)}</p>${d.url ? `<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Get</a>` : ""}</div></article>`).join("")}</div>`
       : `<div class="empty">${all.length ? "No results for “" + esc(w.q) + "”" : "This folder is empty."}</div>`;
     $$(".cv img", v).forEach(img => img.addEventListener("error", () => img.remove()));
     setStatus(w, list.length);
   };
-  w.onSearch = draw; draw();
+  w.onSearch = w.redraw = draw; draw();
 }
 
 function audioView(w, v, key) {
@@ -692,9 +757,10 @@ function audioView(w, v, key) {
   const drawRows = () => {
     const f = w.q.trim().toLowerCase();
     const shown = all.map((s, i) => ({ s, i })).filter(({ s }) => (s.title + " " + (s.info || "")).toLowerCase().includes(f));
+    const more = s => key === "loops" ? `<button type="button" class="more" aria-haspopup="menu" aria-label="More options for ${esc(s.title)}">${I.sym("more")}</button>` : "";
     if (!shown.length) listEl.innerHTML = `<div class="empty">${all.length ? "No results for “" + esc(w.q) + "”" : "This folder is empty."}</div>`;
-    else if (w.view === "icons") listEl.innerHTML = `<div class="icongrid">${shown.map(({ s, i }) => `<div class="fi" role="button" tabindex="0" data-i="${i}" aria-label="${esc(s.title)}"><div class="gi">${I.audioDoc(extOf(s.file))}</div><span>${esc(s.title)}</span></div>`).join("")}</div>`;
-    else listEl.innerHTML = `<div class="lh"><span>Name</span><span>Details</span><span>Kind</span></div><div class="list" role="list">${shown.map(({ s, i }) => `<div class="row" role="listitem" tabindex="0" data-i="${i}"><span class="nm"><span class="fic">${I.file()}<span class="eq"><i></i><i></i><i></i></span></span><b>${esc(s.title)}</b></span><span class="dt">${esc(s.info)}</span><span class="kd">${esc(kindOf(s.file))}</span></div>`).join("")}</div>`;
+    else if (w.view === "icons") listEl.innerHTML = `<div class="icongrid">${shown.map(({ s, i }) => `<div class="fi" role="button" tabindex="0" data-i="${i}" data-id="${esc(s.id)}" aria-label="${esc(s.title)}"><div class="gi">${I.audioDoc(extOf(s.file))}</div><span>${esc(s.title)}</span>${more(s)}</div>`).join("")}</div>`;
+    else listEl.innerHTML = `<div class="lh"><span>Name</span><span>Details</span><span>Kind</span></div><div class="list" role="list">${shown.map(({ s, i }) => `<div class="row${key === "loops" ? " has-more" : ""}" role="listitem" tabindex="0" data-i="${i}" data-id="${esc(s.id)}"><span class="nm"><span class="fic">${I.file()}<span class="eq"><i></i><i></i><i></i></span></span><b>${esc(s.title)}</b></span><span class="dt">${esc(s.info)}</span><span class="kd">${esc(kindOf(s.file))}</span>${more(s)}</div>`).join("")}</div>`;
     setStatus(w, shown.length);
     sync();
   };
@@ -709,7 +775,7 @@ function audioView(w, v, key) {
     art.classList.toggle("spin", Player.playing);
     $$("[data-i]", listEl).forEach(r => {
       const on = s.key === key && +r.dataset.i === s.i;
-      r.classList.toggle(r.classList.contains("fi") ? "sel" : "on", on);
+      r.classList.toggle(r.classList.contains("fi") ? "sel" : "on", on || (!!w.pick && r.dataset.id === w.pick));
       r.classList.toggle("playing", on && Player.playing);
     });
     if (!seeking) vl.value = Math.round(Player.volume * 100);
@@ -725,8 +791,8 @@ function audioView(w, v, key) {
   };
 
   const play = i => Player.load(key, i, w.id);
-  listEl.addEventListener("click", e => { const r = e.target.closest("[data-i]"); if (r) play(+r.dataset.i); });
-  listEl.addEventListener("keydown", e => { const r = e.target.closest("[data-i]"); if (r && e.key === "Enter") play(+r.dataset.i); });
+  listEl.addEventListener("click", e => { if (e.target.closest(".more")) return; const r = e.target.closest("[data-i]"); if (r) { w.pick = null; play(+r.dataset.i); sync(); } });
+  listEl.addEventListener("keydown", e => { if (e.target.closest(".more")) return; const r = e.target.closest("[data-i]"); if (r && e.key === "Enter") play(+r.dataset.i); });
 
   /* Player buttons never keep focus, so a later Space can't "press" them again */
   const ctl = q(".ctl");
@@ -759,6 +825,7 @@ const Dock = (() => {
   const dock = $("#dock");
   const DEFS = [
     { id: "finder", kind: "finder", label: "Finder", icon: () => I.finder() },
+    { id: "settings", kind: "settings", label: "Settings", icon: () => I.gear() },
     { sep: true },
     { id: "youtube",   kind: "link", icon: () => I.youtube() },
     { id: "instagram", kind: "link", icon: () => I.instagram() },
@@ -793,6 +860,7 @@ const Dock = (() => {
     n.addEventListener("click", () => {
       bounce(it);
       if (d.kind === "finder") finderClick();
+      else if (d.kind === "settings") openSettings();
     });
     n.addEventListener("dragstart", e => e.preventDefault());
     const it = { id: d.id, d, el: n };
@@ -865,15 +933,17 @@ const Dock = (() => {
   /* Finder context menu: window list + New Finder Window (links keep the browser's own menu) */
   dock.addEventListener("contextmenu", e => {
     const n = e.target.closest(".di"); if (!n || n.__it.d.kind === "link") return;
+    if (n.__it.d.kind === "settings") { e.preventDefault(); Menu.open([{ label: "Open", run: openSettings }], e.clientX, e.clientY - 4); return; }
     e.preventDefault();
-    const live = wins.filter(w => !w.closing), top = activeWin();
+    const live = wins.filter(w => !w.closing && w.kind !== "settings"), top = activeWin();
     const menu = live.map(w => ({ label: LOCS[w.nav.stack[w.nav.i]].label, check: w === top, hint: w.mini ? "Minimized" : "", run: () => focusWin(w) }));
     if (menu.length) menu.push({ sep: true });
     menu.push({ label: "New Finder Window", run: () => openFinder("home", { from: pointOf("finder") }) });
     Menu.open(menu, e.clientX, e.clientY - 4);
   });
 
-  return { layout, rectOf, pointOf, bounce, items };
+  const sync = () => find("settings").el.classList.toggle("run", wins.some(w => w.kind === "settings"));
+  return { layout, rectOf, pointOf, bounce, items, sync };
 })();
 
 /* ==========================================================
@@ -1179,6 +1249,8 @@ function relayout() {
 let rl = 0;
 addEventListener("resize", () => { cancelAnimationFrame(rl); rl = requestAnimationFrame(relayout); });
 addEventListener("orientationchange", () => setTimeout(relayout, 250));
+
+window.PBX = { Menu, Player, openSettings, openFinder, reveal, wins };
 
 Dock.layout();
 Desktop.layout();
